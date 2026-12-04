@@ -1,4 +1,4 @@
-# The Infinite Monkeys Project
+# Infinite Monkey's Painting Project
 
 **Every possible image. One pixel at a time.**
 
@@ -32,9 +32,9 @@ no API keys, databases, background workers or external runtime services.
 
 ## Explore
 
-The artwork leads. Timeline tools, live statistics, image lookup and project
-notes are in keyboard-accessible, collapsible panels below the canvas. Deep links
-to image lookup automatically reveal its panel.
+The white-framed painting appears first, followed by the title. One expansion
+arrow reveals all timeline tools, statistics, image lookup, project notes and
+navigation together. Deep links to image lookup open that same panel.
 
 - **Active view** zooms into the pixels reached so far; **Full view** shows the
   complete canvas. Pixel edges stay crisp and colour changes fade smoothly.

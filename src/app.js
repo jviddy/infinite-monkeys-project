@@ -169,7 +169,7 @@ $('download-appearance').onclick=()=>{
   if(uploadFrame===null)return;
   const ms=millisecondsAt(uploadFrame);
   const exactDate=`${formatUTC(ms)}.${String(ms%1000n).padStart(3,'0')}Z`;
-  const report=`The Infinite Monkeys Project\nConverted image: ${WIDTH} × ${HEIGHT}, 16 colours\nLaunch: 2026-12-02T00:00:00.000Z\n\nExact image number (zero indexed):\n${uploadFrame}\n\nFirst appearance (UTC, proleptic Gregorian calendar):\n${exactDate}\n\nExact elapsed frame time: image number / 30 seconds.\nThe timestamp is rounded up to the first whole millisecond of that frame.\nAll conversion and calculations were performed locally in your browser.\n`;
+  const report=`Infinite Monkey's Painting Project\nConverted image: ${WIDTH} × ${HEIGHT}, 16 colours\nLaunch: 2026-12-02T00:00:00.000Z\n\nExact image number (zero indexed):\n${uploadFrame}\n\nFirst appearance (UTC, proleptic Gregorian calendar):\n${exactDate}\n\nExact elapsed frame time: image number / 30 seconds.\nThe timestamp is rounded up to the first whole millisecond of that frame.\nAll conversion and calculations were performed locally in your browser.\n`;
   saveBlob(new Blob([report],{type:'text/plain;charset=utf-8'}),'infinite-monkeys-appearance.txt');
 };
 new ResizeObserver(fit).observe(canvas.parentElement);
