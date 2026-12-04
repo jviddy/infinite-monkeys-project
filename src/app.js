@@ -125,7 +125,7 @@ $('image-form').onsubmit=event=>{
 async function copy(n) {
   const url=urlFor(n),fallback=$('share-fallback');fallback.hidden=true;
   try {await navigator.clipboard.writeText(url);notice('Image link copied.');}
-  catch {fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();notice('Copy the selected image link.');}
+  catch {const panel=fallback.closest('details');if(panel)panel.open=true;fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();notice('Copy the selected image link.');}
 }
 $('share').onclick=()=>{const n=current();history.replaceState(null,'',urlFor(n));copy(n);};
 $('download').onclick=()=>{
@@ -207,3 +207,16 @@ function tick(now) {
 }
 requestAnimationFrame(tick);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render(true);});
+
+// A deep link to content inside a disclosure should reveal that content.
+function revealLinkedPanel() {
+  const id=location.hash.slice(1);
+  if(!id || id.startsWith('image='))return;
+  const target=document.getElementById(id);
+  if(!target)return;
+  let parent=target.closest('details');
+  while(parent){parent.open=true;parent=parent.parentElement?.closest('details');}
+  target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',revealLinkedPanel);
+revealLinkedPanel();

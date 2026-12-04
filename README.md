@@ -32,6 +32,10 @@ no API keys, databases, background workers or external runtime services.
 
 ## Explore
 
+The artwork leads. Timeline tools, live statistics, image lookup and project
+notes are in keyboard-accessible, collapsible panels below the canvas. Deep links
+to image lookup automatically reveal its panel.
+
 - **Active view** zooms into the pixels reached so far; **Full view** shows the
   complete canvas. Pixel edges stay crisp and colour changes fade smoothly.
 - Scrub the logarithmic timeline to sample varied images. Playback automatically
